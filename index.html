@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shine Right Mobile Detailing | Dallas, TX</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Roboto', sans-serif; color: #1c1c1c; }
+
+  .demo-banner {
+    background: #e8291c;
+    color: #fff;
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  .demo-banner a { color: #fff; text-decoration: underline; }
+
+  nav {
+    background: #0f0f0f;
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo { font-family: 'Rajdhani', sans-serif; font-size: 28px; color: #e8291c; letter-spacing: 3px; font-weight: 700; text-transform: uppercase; }
+  .logo span { color: #fff; }
+  .nav-links a { color: #ccc; text-decoration: none; margin-left: 24px; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; font-weight: 500; }
+  .nav-links a:hover { color: #e8291c; }
+
+  .hero {
+    background: linear-gradient(to bottom right, #0f0f0f 0%, #1c1c1c 100%);
+    padding: 100px 40px;
+    text-align: center;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '🚗';
+    position: absolute;
+    font-size: 300px;
+    opacity: 0.04;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .hero-tag { font-size: 13px; letter-spacing: 4px; text-transform: uppercase; color: #e8291c; margin-bottom: 16px; font-weight: 500; }
+  .hero h1 { font-family: 'Rajdhani', sans-serif; font-size: 64px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; line-height: 1; margin-bottom: 8px; }
+  .hero h1 span { color: #e8291c; }
+  .hero-tagline { font-size: 18px; color: #aaa; margin: 20px auto 40px; max-width: 560px; line-height: 1.6; }
+  .cta-row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: #e8291c; color: #fff; padding: 14px 36px; font-family: 'Rajdhani', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; }
+  .btn-primary:hover { background: #c41f12; }
+  .btn-secondary { background: transparent; color: #fff; padding: 14px 36px; font-family: 'Rajdhani', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; border: 2px solid #555; }
+  .btn-secondary:hover { border-color: #e8291c; color: #e8291c; }
+
+  .badges {
+    background: #e8291c;
+    padding: 24px 40px;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+  .badge { color: #fff; text-align: center; }
+  .badge-num { font-family: 'Rajdhani', sans-serif; font-size: 32px; font-weight: 700; }
+  .badge-label { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.85; }
+
+  .services {
+    background: #f7f7f7;
+    padding: 80px 40px;
+    text-align: center;
+  }
+  .services h2 { font-family: 'Rajdhani', sans-serif; font-size: 42px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+  .red-line { width: 60px; height: 4px; background: #e8291c; margin: 0 auto 48px; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; max-width: 1000px; margin: 0 auto; }
+  .service-card { background: #fff; padding: 32px 24px; border-left: 4px solid #e8291c; text-align: left; }
+  .service-icon { font-size: 32px; margin-bottom: 12px; }
+  .service-card h3 { font-family: 'Rajdhani', sans-serif; font-size: 22px; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 1px; }
+  .service-card p { font-size: 14px; color: #666; line-height: 1.6; }
+
+  .about {
+    background: #0f0f0f;
+    color: #fff;
+    padding: 80px 40px;
+    text-align: center;
+  }
+  .about h2 { font-family: 'Rajdhani', sans-serif; font-size: 42px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: #e8291c; margin-bottom: 20px; }
+  .about p { font-size: 17px; color: #bbb; max-width: 620px; margin: 0 auto 16px; line-height: 1.8; }
+
+  .contact {
+    background: #1c1c1c;
+    padding: 80px 40px;
+    text-align: center;
+    color: #fff;
+  }
+  .contact h2 { font-family: 'Rajdhani', sans-serif; font-size: 42px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+  .contact-sub { color: #888; margin-bottom: 48px; font-size: 16px; }
+  .contact-grid { display: flex; justify-content: center; gap: 60px; flex-wrap: wrap; margin-bottom: 40px; }
+  .contact-item .label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #e8291c; margin-bottom: 8px; font-weight: 700; }
+  .contact-item .value { font-size: 17px; color: #eee; }
+
+  footer {
+    background: #000;
+    color: #555;
+    text-align: center;
+    padding: 24px;
+    font-size: 13px;
+  }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 40px; }
+    .badges { gap: 32px; }
+    .contact-grid { flex-direction: column; gap: 24px; }
+    nav { flex-direction: column; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-banner">
+  🚗 WEBSITE PREVIEW — Contact <a href="mailto:morgan@skystonedigital.com">morgan@skystonedigital.com</a> to claim this site
+</div>
+
+<nav>
+  <div class="logo">Shine <span>Right</span></div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Get a Quote</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <p class="hero-tag">📍 We Come to You · Dallas / Pleasant Grove, TX</p>
+  <h1>Mobile<br><span>Detailing</span></h1>
+  <p class="hero-tagline">We come to your home or office and transform your ride — no waiting, no driving. Just a showroom-clean vehicle at your door.</p>
+  <div class="cta-row">
+    <a href="#contact" class="btn-primary">Get a Free Quote</a>
+    <a href="#services" class="btn-secondary">View Services</a>
+  </div>
+</section>
+
+<div class="badges">
+  <div class="badge"><div class="badge-num">8+</div><div class="badge-label">Years Experience</div></div>
+  <div class="badge"><div class="badge-num">200+</div><div class="badge-label">Cars Detailed</div></div>
+  <div class="badge"><div class="badge-num">5★</div><div class="badge-label">Google Rating</div></div>
+  <div class="badge"><div class="badge-num">100%</div><div class="badge-label">Mobile Service</div></div>
+</div>
+
+<section class="services" id="services">
+  <h2>Detailing Packages</h2>
+  <div class="red-line"></div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">✨</div>
+      <h3>Exterior Wash & Shine</h3>
+      <p>Hand wash, dry, tire dressing, and window clean for a fresh look every time.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🛋️</div>
+      <h3>Interior Detail</h3>
+      <p>Deep vacuum, wipe-down, leather conditioning, and odor elimination.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔥</div>
+      <h3>Full Detail</h3>
+      <p>Interior + exterior complete service — leaves your car looking brand new.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🛡️</div>
+      <h3>Paint Correction</h3>
+      <p>Removes swirl marks, scratches, and oxidation to restore your paint's luster.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💎</div>
+      <h3>Ceramic Coating</h3>
+      <p>Long-lasting protection against the elements with a deep, glossy finish.</p>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2>About Shine Right</h2>
+  <p>Marcus started Shine Right after years working at a dealership detail bay — and got tired of watching cars get rushed through. He launched his own mobile operation to prove that quality detailing takes time, care, and the right products.</p>
+  <p>Now serving Dallas and the Pleasant Grove area, Marcus brings dealership-level results straight to your driveway.</p>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Get a Free Quote</h2>
+  <p class="contact-sub">Text or call — we'll give you a quote same day</p>
+  <div class="contact-grid">
+    <div class="contact-item">
+      <div class="label">Phone / Text</div>
+      <div class="value">(214) 555-0438</div>
+    </div>
+    <div class="contact-item">
+      <div class="label">Email</div>
+      <div class="value">shinerightdetail@gmail.com</div>
+    </div>
+    <div class="contact-item">
+      <div class="label">Service Area</div>
+      <div class="value">Dallas / Pleasant Grove, TX</div>
+    </div>
+    <div class="contact-item">
+      <div class="label">Hours</div>
+      <div class="value">Mon–Sat: 8am – 6pm</div>
+    </div>
+  </div>
+  <a href="tel:2145550438" class="btn-primary">Call for a Quote</a>
+</section>
+
+<footer>
+  &copy; 2026 Shine Right Mobile Detailing · Dallas, TX · shinerightdetail@gmail.com
+</footer>
+
+</body>
+</html>
